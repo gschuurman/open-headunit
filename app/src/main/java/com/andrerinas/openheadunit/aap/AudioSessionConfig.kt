@@ -21,13 +21,16 @@ internal data class AudioSessionConfig(
     val systemStream: Int,
     val aac: Boolean,
     val attachHwDspEqualizer: Boolean,
-    val matchingMode: AudioTimeCorrectionMode
+    val matchingMode: AudioTimeCorrectionMode,
+    /** Car audio usages instead of the streams above; resolved once, see AudioRoutingPolicy. */
+    val carAudioUsages: Boolean
 ) {
     companion object {
         fun from(settings: Settings) = AudioSessionConfig(
             settings.enableAudioSink, settings.staticAudioFocus, settings.playbackFocusMode,
             settings.separateAudioStreams, settings.mediaAudioStream, settings.guidanceAudioStream,
-            settings.systemAudioStream, settings.useAacAudio, settings.attachHwDspEqualizer, settings.audioMatchingMode
+            settings.systemAudioStream, settings.useAacAudio, settings.attachHwDspEqualizer, settings.audioMatchingMode,
+            settings.usesCarAudioUsages
         )
     }
 }
